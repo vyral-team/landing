@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import posthog from "posthog-js";
+import { usePostHog } from "@posthog/react";
 
 /** Dedupe React Strict Mode double-invoke in dev (same URL back-to-back). */
 let lastPageviewHref = "";
@@ -13,6 +13,7 @@ const STRICT_DEDUPE_MS = 120;
  */
 export function PosthogPageviews() {
   const location = useLocation();
+  const posthog = usePostHog();
 
   useEffect(() => {
     const href = window.location.href;
@@ -29,7 +30,7 @@ export function PosthogPageviews() {
     posthog.capture("$pageview", {
       $current_url: href,
     });
-  }, [location]);
+  }, [location, posthog]);
 
   return null;
 }
