@@ -38,14 +38,17 @@ const SELECTION_DESCRIPTIONS: Record<ContactPath, string> = {
 };
 
 export function Footer() {
-  const [path, setPath] = useState<ContactPath>(() => {
+  // Start from the default so prerendered HTML and first client render match;
+  // pick up a path chosen on another page once mounted.
+  const [path, setPath] = useState<ContactPath>("strategy");
+
+  useEffect(() => {
     const saved = getContactPath();
     if (saved) {
       clearContactPath();
-      return saved;
+      setPath(saved);
     }
-    return "strategy";
-  });
+  }, []);
 
   useEffect(() => {
     const handlePathChange = (e: Event) => {

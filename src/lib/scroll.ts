@@ -1,3 +1,5 @@
+import posthog from "posthog-js";
+
 export function scrollToSection(id: string) {
   const el = document.getElementById(id);
   el?.scrollIntoView({ behavior: "smooth" });
@@ -10,6 +12,7 @@ export type ContactPath = "strategy" | "review";
 export const CONTACT_PATH_EVENT = "vyral:contactFormPath";
 
 export function scrollToContactWithPath(path: ContactPath) {
+  posthog.capture("cta_clicked", { contact_path: path });
   sessionStorage.setItem(CONTACT_PATH_KEY, path);
   window.dispatchEvent(new CustomEvent(CONTACT_PATH_EVENT, { detail: path }));
   scrollToSection("contact");
