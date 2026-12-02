@@ -1,6 +1,5 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import { PosthogPageviews } from "@/components/PosthogPageviews";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { RouteHead } from "@/seo/RouteHead";
 import { Nav } from "@/components/layout/Nav";
@@ -17,7 +16,6 @@ const Leverage = lazy(() => import("@/pages/Leverage").then((m) => ({ default: m
 function App() {
   return (
     <div className="min-h-screen flex flex-col">
-      <PosthogPageviews />
       <RouteHead />
       <ScrollToTop />
       <Nav />
