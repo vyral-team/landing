@@ -8,8 +8,8 @@ let lastPageviewAt = 0;
 const STRICT_DEDUPE_MS = 120;
 
 /**
- * Emits PostHog $pageview on client-side navigations. Required with HashRouter
- * because automatic history-based pageviews do not track hash route changes.
+ * Emits one PostHog $pageview per route (initial load and client-side
+ * navigations). Automatic pageview capture is off in main.tsx.
  */
 export function PosthogPageviews() {
   const location = useLocation();
