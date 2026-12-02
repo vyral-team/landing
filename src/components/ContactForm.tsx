@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import posthog from "posthog-js";
 import type { ContactPath } from "@/lib/scroll";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xlgwgkpr";
@@ -156,6 +157,7 @@ export function ContactForm({ path }: ContactFormProps) {
     }
     setErrors({});
     if (isLastStep) return;
+    if (step === 0) posthog.capture("contact_form_started", { contact_path: data.path });
     setStep((s) => Math.min(s + 1, totalSteps - 1));
   }
 
@@ -204,14 +206,23 @@ export function ContactForm({ path }: ContactFormProps) {
       });
 
       if (res.ok) {
+        // Lead conversion event. Qualifying fields only — never name/email.
+        posthog.capture("contact_form_submitted", {
+          contact_path: data.path,
+          funding: data.funding || undefined,
+          budget: data.budget || undefined,
+          timeline: data.timeline || undefined,
+        });
         setStatus("success");
         setData(getInitialData(path));
         setErrors({});
         setStep(0);
       } else {
+        posthog.capture("contact_form_failed", { contact_path: data.path, status: res.status });
         setStatus("error");
       }
     } catch {
+      posthog.capture("contact_form_failed", { contact_path: data.path, status: "network" });
       setStatus("error");
     }
   }
