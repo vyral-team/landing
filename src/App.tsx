@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { PosthogPageviews } from "@/components/PosthogPageviews";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { RouteHead } from "@/seo/RouteHead";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Home } from "@/pages/Home";
@@ -17,6 +18,7 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <PosthogPageviews />
+      <RouteHead />
       <ScrollToTop />
       <Nav />
       <main id="main" className="flex-1">
